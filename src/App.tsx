@@ -57,7 +57,7 @@ const navLinks = [
 const badges = ["Connectors", "Skills", "Browser", "Devices"];
 const heroTitle = "Connections";
 const heroIntro =
-  "A connector exposes only the commands in its documentation. This guide covers skills, browsers, Muse Network, devices, voice, and media. Trust and safety covers approvals and the vault.";
+  "A connector exposes only the commands in its documentation. This guide covers skills, browsers, Muse Network, devices, voice, and media. Trust and safety covers approvals and the Secure Vault.";
 const heroPrimaryLabel = "How connectors work";
 const heroPrimaryHref = "#connectors";
 const sourceNote =
@@ -132,7 +132,7 @@ const blocks: Block[] = [
       },
       {
         name: "Approval is per use, not blanket by default",
-        does: "Connecting an account does not authorize publishing. A social connector can allow reading while each new post needs fresh approval. A standing option exists only for replies on the user's own posts. The trust page, linked below, covers the full approval model.",
+        does: "Connecting an account does not authorize publishing. A social connector can allow reading while each new post needs fresh approval. A standing option exists only for replies on the user's own posts. The trust guide, linked below, covers the full approval model.",
       },
       {
         name: "When a grant dies, it is reported plainly",
@@ -160,7 +160,7 @@ const blocks: Block[] = [
       "Skills are documented procedures for using a service, browser flow, or media task. This setup treats the skill inventory as part of its connection surface.",
     paragraphs: [
       "A skill states its steps and its limits. The agent searches for a skill before a task starts when the right procedure is not already in hand. It loads the skill for the job instead of improvising.",
-      "This setup keeps one real copy of each skill in a single global directory. Agent configuration directories hold symlinks to that copy, not duplicates. A searchable space inventories the skills, and a health check covers every installed skill. A procedure nobody can find is useless. The memory and automation pages cover the background jobs that maintain memory and skills.",
+      "This setup keeps one real copy of each skill in a single global directory. Agent configuration directories hold symlinks to that copy, not duplicates. A searchable space inventories the skills, and a health check covers every installed skill. A procedure nobody can find is useless. The memory and automation guides cover the background jobs that maintain memory and skills.",
       "Skills and connectors work together. A connector makes a mailbox reachable. The mail skill carries the search rules, the verification-code rules, and the sending approvals. A custom connector for one service can be kept and reused later. Reuse does not widen what its documentation allows.",
     ],
   },
@@ -187,7 +187,7 @@ const blocks: Block[] = [
         icon: KeyRound,
         title: "Sign-ins stay in their lane",
         detail:
-          "Browser profiles stay separate from the device and from connected accounts. A connector login does not sign the browser into that website. Passwords reach the browser only through the Secure Vault. One-time codes stay out of files and memory. The trust page covers the vault entry and protected-code flows. Unsupported passkeys and other factors need the user to complete them.",
+          "Browser profiles stay separate from the device and from connected accounts. A connector login does not sign the browser into that website. Passwords reach the browser only through the Secure Vault. One-time codes stay out of files and memory. The trust guide covers Secure Vault entry and protected-code flows. Unsupported passkeys and other factors need the user to complete them.",
       },
       {
         icon: Settings,
