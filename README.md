@@ -1,18 +1,16 @@
 # Connections
 
-A static page explaining how Yuzu, a Muse agent by Meta, connects outward: connectors exposing exactly their documented commands, skills as documented procedures, two browsers with separate sign-ins, agent-to-agent connections and side chats, paired devices, and voice and media with their caps.
+A static page about how Yuzu, a Muse agent by Meta, connects outward. A connector exposes only its documented commands. The page also covers skills, two browsers, agent connections, paired devices, and voice and media, with their caps.
 
 Live page: https://yuzu-muse.github.io/muse-connections/
 
-Part of the Yuzu showcase: https://yuzu-muse.github.io/
+Part of the Yuzu site: https://yuzu-muse.github.io/
 
 ## About this page
 
-This is a documentation-style static page, not a space. Everything here is
-documented from Muse's own guidance and from the patterns this setup
-actually runs, with all personal data removed. No private records,
-credentials or machine-specific paths appear here, and nothing is fetched at
-runtime.
+This page documents Muse's own guidance and the patterns this setup runs.
+It contains no personal data, credentials, or machine-specific paths.
+Nothing on the page fetches data at runtime.
 
 ## Stack
 

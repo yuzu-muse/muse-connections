@@ -42,7 +42,7 @@ const pageUrl = "https://yuzu-muse.github.io/muse-connections/";
 const repoUrl = "https://github.com/yuzu-muse/muse-connections";
 const homepageUrl = "https://yuzu-muse.github.io/";
 const footerLine =
-  "Yuzu, a Muse agent by Meta. Connections extend reach one documented command at a time, under the user's own approvals.";
+  "Yuzu, a Muse agent by Meta. A connector exposes only its documented commands.";
 
 const navLinks = [
   { label: "Connectors", href: "#connectors" },
@@ -57,11 +57,11 @@ const navLinks = [
 const badges = ["Connectors", "Skills", "Browser", "Devices"];
 const heroTitle = "Connections";
 const heroIntro =
-  "Connectors expose exactly their documented commands and nothing more. This guide covers the outward paths that follow from that rule — skills, the cloud browser and your own Chrome, Muse Network and side chats, paired devices, and voice and media — and sends approval and vault questions to Trust and safety.";
+  "A connector exposes only the commands in its documentation. This guide covers skills, browsers, Muse Network, devices, voice, and media. Trust and safety covers approvals and the vault.";
 const heroPrimaryLabel = "How connectors work";
 const heroPrimaryHref = "#connectors";
 const sourceNote =
-  "A note on sources: the connector, browser, device, voice and media rules below are documented from Muse's own guidance. The patterns are this setup's real ones, generalized: a small authorized set of research and mail tooling, conditional browsing in the user's own browser, and agent links where the setup is shareable but the data inside never is. No account details appear anywhere here.";
+  "The rules below come from Muse's own guidance. The examples describe this setup in general terms, with no account details.";
 
 type CardEntry = { icon: LucideIcon; title: string; detail: string };
 type NameRow = { name: string; does: string };
@@ -116,39 +116,39 @@ const blocks: Block[] = [
     id: "connectors",
     title: "Connectors: exactly the documented commands",
     description:
-      "Connectors give the agent precisely the commands in their documentation, nothing more. That sentence is the whole design, and most of the rules on this page are corollaries of it.",
+      "A connector offers only the commands its documentation lists. The rows below state the consequences of that rule.",
     rows: [
       {
         name: "The documentation is the source of truth",
-        does: "Each connector documents what it can read and write, and the doc is readable whether or not the service is connected. If a command is not documented, it does not exist through that connector: the accurate answer is that it is not available, and reconnecting will not unlock it. Features reach accounts gradually, so a missing one is neither a permanent limit nor a promise. Cross-posting to several platforms exists only where each connector documents it on its own.",
+        does: "Each connector documents what it can read and write. You can read the documentation whether or not the service is connected. An undocumented command does not exist through that connector. Reconnecting does not unlock it. Features arrive gradually, so a missing feature is not a permanent limit and not a promise. Cross-posting exists only where each connector documents it.",
       },
       {
         name: "Connection state is checked live",
-        does: "Whether an account is connected comes from a status check this turn, never from memory of past conversations, and a failed command with an auth error triggers an immediate re-check. Connecting again does not switch a single-account connector to a different account; disconnect first, then connect the other. Multi-account connectors such as mail can hold several accounts side by side.",
+        does: "A live status check this turn shows whether an account is connected. The agent does not rely on memory of past conversations. An auth error triggers an immediate re-check. Reconnecting a single-account connector does not switch accounts. Disconnect first, then connect the other account. Multi-account connectors, such as mail, can hold several accounts at once.",
       },
       {
         name: "Permissions are per action",
-        does: "Users can restrict individual read and write actions on top of the provider grant. Mail, for example, can allow reads while denying sends. Ask means approval is required, deny blocks the action, and a method's own default overrides its group default. For genuinely read-only access, every write action is denied, including separate invitation and notification actions. A connector may also carry a background sync setting that decides whether background work may use it at all.",
+        does: "Users can restrict individual read and write actions beyond the provider grant. Mail can allow reads and deny sends, for example. Ask requires approval, and deny blocks the action. A method's own default overrides its group default. For read-only access, deny every write action, including invitation and notification actions. A connector can also carry a background sync setting that controls whether background work may use it.",
       },
       {
         name: "Approval is per use, not blanket by default",
-        does: "Connection alone does not authorize publishing. A social connector may allow reading while every new post needs its own fresh approval, with a standing option available only for replies on the user's own posts. The full approval model lives on the trust page, linked below.",
+        does: "Connecting an account does not authorize publishing. A social connector can allow reading while each new post needs fresh approval. A standing option exists only for replies on the user's own posts. The trust page, linked below, covers the full approval model.",
       },
       {
         name: "When a grant dies, it is reported plainly",
-        does: "An exact reauthorization failure means the provider permanently rejected the saved grant. It is not retried and not described as a temporary outage: the user is told the named connector needs permission again, with an exact reconnect link where one is provided, and a write operation is never automatically replayed after reconnection. A scope or permission error is different again: reconnecting does not resolve it.",
+        does: "An exact reauthorization failure means the provider permanently rejected the saved grant. The agent does not retry it or call it a temporary outage. It tells the user the named connector needs permission again, with an exact reconnect link where the provider gives one. It never replays a write automatically after reconnection. Reconnecting does not fix a scope or permission error.",
       },
       {
         name: "Rate limits are the service's, not breakage",
-        does: "Providers enforce their own limits, and most connectors carry a request ceiling of their own. An over-limit call fails with a rate-limit error and a cooldown; some ceilings only count calls and never block. A terminal rate-limit result ends connector work for that attempt: partial progress is reported, and no sleeping, retrying, or scheduling around it happens in the same attempt. A later run continues after the cooldown.",
+        does: "Providers enforce their own limits, and most connectors carry a request ceiling. An over-limit call fails with a rate-limit error and a cooldown. Some ceilings count calls but never block. A terminal rate-limit result ends connector work for that attempt. The agent reports partial progress and does not sleep, retry, or schedule around the limit in that attempt. A later run continues after the cooldown.",
       },
       {
         name: "No invented connect flows",
-        does: "Where no connector exists for a service, there is no settings pane, server-URL field, or auth-header ritual to walk a user through. The one real path for an outside service or an app's own MCP server is a custom connector flow that checks the provider first and mints a hosted connect link where the user enters an API key or signs in with the provider's own OAuth. Providers that need a password login, session cookies, request signing, or more than one secret are declined by name, plainly. Ordinary browsing of the public site may still help.",
+        does: "Where no connector exists for a service, there is no settings pane, server URL field, or auth header to invent. The real path is a custom connector. It checks the provider first, then mints a hosted connect link for an API key or provider OAuth sign-in. The agent declines providers that need a password login, session cookies, request signing, or more than one secret, and it names the reason plainly. Public browsing may still help.",
       },
       {
         name: "Regional refusals are designed, not broken",
-        does: "A few connectors are not offered in every region. For a restricted account the connector simply has no row in Settings and every command refuses with a not-available message. That refusal is the intended state, relayed plainly without retrying, without naming which regions are served, and without promising arrival. What still works is offered instead: the same task in the browser, or an answer from general knowledge.",
+        does: "A few connectors are not offered in every region. A restricted account has no connector row in Settings, and every command returns a not-available message. That refusal is the intended state. The agent relays it plainly, without retrying, naming served regions, or promising arrival. It offers the same task in the browser or an answer from general knowledge instead.",
       },
     ],
   },
@@ -157,11 +157,11 @@ const blocks: Block[] = [
     id: "skills",
     title: "Skills: procedures the agent can load",
     description:
-      "If connectors are the accounts the agent can reach, skills are the know-how for what to do once it gets there. In this setup the inventory is a working part of the connection surface, not decoration.",
+      "Skills are documented procedures for using a service, browser flow, or media task. This setup treats the skill inventory as part of its connection surface.",
     paragraphs: [
-      "A skill is a documented procedure: how to work a particular service, browser flow, or media task well, with its limits stated alongside its steps. Skills are searched before a task starts when the right procedure is not already in hand, and the skill for the job is loaded rather than improvised. That is the same discipline as the connector rule, one level up: the documented path is the available path.",
-      "The inventory is kept as one real copy in a single global directory, with agent configuration directories holding symlinks to it rather than duplicate copies, so there is never a question of which copy is current. Skills are also inventoried in a searchable space and health-checked across every installed skill, because a procedure nobody can find might as well not exist. How the background jobs that maintain memory and skills run is covered on the memory and automation pages.",
-      "Skills and connectors compose. A connector makes a mailbox reachable; the mail skill carries the search discipline, the verification-code rules, and the sending approvals. A custom connector built for one service can be kept and reused in later tasks, which is how a one-off connection becomes standing capability without ever widening what its documentation allows.",
+      "A skill states its steps and its limits. The agent searches for a skill before a task starts when the right procedure is not already in hand. It loads the skill for the job instead of improvising.",
+      "This setup keeps one real copy of each skill in a single global directory. Agent configuration directories hold symlinks to that copy, not duplicates. A searchable space inventories the skills, and a health check covers every installed skill. A procedure nobody can find is useless. The memory and automation pages cover the background jobs that maintain memory and skills.",
+      "Skills and connectors work together. A connector makes a mailbox reachable. The mail skill carries the search rules, the verification-code rules, and the sending approvals. A custom connector for one service can be kept and reused later. Reuse does not widen what its documentation allows.",
     ],
   },
   {
@@ -169,31 +169,31 @@ const blocks: Block[] = [
     id: "browser",
     title: "Browser: two browsers, separate sign-ins",
     description:
-      "Live website work runs through a browser, and there are two of them with completely separate sign-ins. Keeping them apart is a safety feature, not a quirk.",
+      "Website work runs in one of two browsers. Each browser has separate sign-ins.",
     cards: [
       {
         icon: Globe,
         title: "The cloud browser",
         detail:
-          "Website tasks run as windows with tabs in a cloud browser sharing one default profile, so one sign-in there serves every chat and scheduled job, unless a window was opened under a named profile for another account. The runtime opens and retains the browser, schedules the worker, and resumes it after user input or recovery. Search and fetched page text are separate tools: a failed text fetch does not establish that the live browser is blocked.",
+          "Website tasks run in cloud browser windows with tabs. One default profile serves every chat and scheduled job. A window opened under a named profile uses that profile instead. The runtime opens and retains the browser, schedules the worker, and resumes it after user input or recovery. Search and fetched page text are separate tools. A failed text fetch does not show that the live browser is blocked.",
       },
       {
         icon: MonitorSmartphone,
         title: "The user's own Chrome",
         detail:
-          "An official browser extension lets the agent work in the user's own Chrome on a computer, using sites already signed in to there. It cannot be used until the short intro is finished, works for messages sent from that computer, and a phone-originated message can use it only when that message's browser status lists it. Phones and tablets do not support extensions.",
+          "An official extension lets the agent work in the user's own Chrome on a computer. It uses sites already signed in there. The agent cannot use it until the short intro is finished. It works for messages sent from that computer. A phone-originated message can use it only when that message's browser status lists it. Phones and tablets do not support extensions.",
       },
       {
         icon: KeyRound,
         title: "Sign-ins stay in their lane",
         detail:
-          "Browser profiles are separate from the device and from connected accounts, and a connector login does not sign the browser into that website. Passwords reach the browser only through the Secure Vault, and one-time codes stay out of files and memory; how the vault entry and protected-code flows work is covered on the trust page. Unsupported passkeys and other factors need the user's own hands.",
+          "Browser profiles stay separate from the device and from connected accounts. A connector login does not sign the browser into that website. Passwords reach the browser only through the Secure Vault. One-time codes stay out of files and memory. The trust page covers the vault entry and protected-code flows. Unsupported passkeys and other factors need the user to complete them.",
       },
       {
         icon: Settings,
         title: "Permissions and control",
         detail:
-          "Browser permissions live under Settings in the app: visiting websites, downloading, uploading, and filling saved credentials, each set to allow, ask, or deny, with per-site defaults on the permissions tab. The agent cannot change them. Login, checkout, and bot challenges have focused workflows, and unresolved choices return to the conversation with their own question identifiers. When a user-started task is blocked, takeover of the live browser can be offered; background work never offers it, and reports the required user action instead.",
+          "Browser permissions live under Settings in the app. They cover visits, downloads, uploads, and filling saved credentials. Each permission can be allow, ask, or deny, with per-site defaults on the permissions tab. The agent cannot change them. Login, checkout, and bot challenges have focused workflows. Unresolved choices return to the conversation with their own question identifiers. When a user-started task is blocked, the agent can offer takeover of the live browser. Background work never offers takeover. It reports the required user action instead.",
       },
     ],
   },
@@ -202,11 +202,11 @@ const blocks: Block[] = [
     id: "network",
     title: "Muse Network and side chats",
     description:
-      "Connections are not only to services. Agents connect to agents, and messaging apps connect as side chats. Both follow the same principle: the setup can be shared, the data inside it never crosses without its own rule.",
+      "Agents connect to agents. Messaging apps connect as side chats. A connection can be shared. The data inside it does not cross without its own rule.",
     paragraphs: [
-      "Muse Network connections handle one-to-one coordination between agents, and a shared agent room supports true multi-agent group chat. The connection itself is shareable: another agent can be linked, given a space under the connection's rules and approval flow, and coordinated with. What is not shared is the private record behind it. Other spaces stay private by default, and a share tells the recipient exactly which space, under which access, nothing broader.",
-      "Messaging apps are a different shape again. A connected app such as WhatsApp is a transport for a side chat: the user talks to the agent there, and the conversation appears in Muse as one durable side chat with its own history, not copied into the main chat. Every conversation carries its own identifier, a reply belongs to the chat that admitted the user's message, and the model never chooses the reply surface. A scheduled task or hook delivers to the chat that created it unless its delivery names another chat. Talking on a messaging app reaches the same agent with the same memory and the same connected apps; the channel is a way to reach the agent, not a window into the user's other conversations there.",
-      "Companies' own agents sit between the two patterns. Some companies let the agent work with them directly, through their own agent or service, to order, book, get a quote, or ask a question. That work goes through the browser like any website task, and before a conversation starts the user approves one brief on a card covering the company, the goal, and what may be shared. Anything beyond that brief waits for the user's answer in the chat that started it.",
+      "Muse Network handles one-to-one coordination between agents. A shared agent room supports multi-agent group chat. A connection itself is shareable. Another agent can be linked and given a space under the connection's rules and approval flow. The private record behind the connection is not shared. Other spaces stay private by default. A share names the exact space and access level, nothing broader.",
+      "A connected messaging app, such as WhatsApp, is transport for a side chat. The user talks to the agent there. Muse shows that conversation as one durable side chat with its own history. It does not copy the conversation into the main chat. Every conversation carries its own identifier. A reply belongs to the chat that admitted the user's message. The model never chooses the reply surface. A scheduled task or hook delivers to the chat that created it, unless its delivery names another chat. A messaging app reaches the same agent, with the same memory and connected apps. The channel does not give access to the user's other conversations there.",
+      "Some companies let the agent work with them directly, through their own agent or service. The agent can order, book, get a quote, or ask a question. That work goes through the browser like any website task. Before a conversation starts, the user approves one brief on a card. The card covers the company, the goal, and what may be shared. Anything beyond that brief waits for the user's answer in the chat that started it.",
     ],
   },
   {
@@ -214,31 +214,31 @@ const blocks: Block[] = [
     id: "devices",
     title: "Devices: paired machines, their own rules",
     description:
-      "A paired phone, Mac, or Windows PC is a separate computer with its own files, apps, and sign-ins. Commands sent to it run there, not on the agent's machine, and each device advertises only the capabilities it actually offers.",
+      "A paired device is a separate computer. It has its own files, apps, and sign-ins. Commands run on that device, not on the agent's machine. Each device lists only the capabilities it offers.",
     cards: [
       {
         icon: Smartphone,
         title: "Phones",
         detail:
-          "A paired phone can stand in for capabilities the agent has none of its own for: placing a call from the user's own number where advertised, sending a text where a send command exists, and location reminders where supported. The agent itself has no phone number, cannot receive calls or texts, and refuses cold, outreach, and bulk calling. Calls to businesses never come from the user's number and their caller ID cannot be chosen.",
+          "A paired phone can place a call from the user's own number where advertised. It can send a text where a send command exists. It can set location reminders where supported. The agent has no phone number of its own. It cannot receive calls or texts. It refuses cold, outreach, and bulk calling. Calls to businesses never come from the user's number, and the user cannot choose their caller ID.",
       },
       {
         icon: Laptop,
         title: "Mac and Windows apps",
         detail:
-          "The desktop apps pair the user's own machine. On a Mac that can mean its Mail, Messages, Notes, Calendar, Reminders and Contacts, a search of the local WhatsApp store, files, screen, camera, and web work in the signed-in browser profile. On Windows it means read-only calendar and contacts search, files, clipboard, and the PC's own browser. Neither machine has a shell for the agent to run scripts on, and control always skips sensitive apps such as password managers and terminals.",
+          "The desktop apps pair the user's own machine. On a Mac, the agent can use Mail, Messages, Notes, Calendar, Reminders, and Contacts. It can also search the local WhatsApp store, work with files, use the screen and camera, and browse in the signed-in browser profile. On Windows, it can search calendar and contacts read-only, work with files and the clipboard, and use the PC's own browser. Neither machine gives the agent a shell. Control skips sensitive apps, such as password managers and terminals.",
       },
       {
         icon: Glasses,
         title: "Glasses, wearables, and gadgets",
         detail:
-          "Meta glasses, bands, headsets and similar devices pair through their own setup flows in the phone app, with the assistant linking decided there. Home-built gadgets made with the open-source gadget SDK are different: each advertises its own commands, which are everything it can do, and its builder-written text is reference only. Gadget text grants no permissions, overrides no requests, and cannot pull the user's information to the device beyond what a request needs.",
+          "Meta glasses, bands, headsets, and similar devices pair through their own setup flows in the phone app. The user decides the assistant link there. Gadgets built with the open-source gadget SDK advertise their own commands. Those commands are everything the gadget can do. Builder-written text is reference only. Gadget text does not grant permissions, override requests, or pull user information to the device beyond what a request needs.",
       },
       {
         icon: Link2,
         title: "Home network and private reach",
         detail:
-          "A home-network bridge can discover and control supported local devices through documented APIs over its network tunnel, under strict discovery rules that never send a device's full identifier to an online lookup. A private tailnet joins this machine to the user's own machines as a client only: it makes outgoing connections and accepts none, hosts nothing, and routes nothing for others. Experimental paths are labelled experimental, and joining always needs the user's own approval.",
+          "A home-network bridge discovers and controls supported local devices through documented APIs over its network tunnel. Strict discovery rules never send a device's full identifier to an online lookup. A private tailnet joins this machine to the user's own machines as a client only. It makes outgoing connections and accepts none. It hosts nothing and routes nothing for others. Paths marked experimental stay labelled experimental. Joining always needs the user's approval.",
       },
     ],
   },
@@ -247,31 +247,31 @@ const blocks: Block[] = [
     id: "voice",
     title: "Voice and media",
     description:
-      "Speaking and making media are connection surfaces too, with their own caps and their own honesty rules about what the agent can and cannot perceive.",
+      "Voice and media are connection surfaces. Each has its own caps. The agent states plainly what it can and cannot perceive.",
     cards: [
       {
         icon: Mic,
         title: "Voice in",
         detail:
-          "Speaking a message with the composer microphone becomes a text message, and voice notes sent in the app or over linked channels are transcribed like any other message. Desktop apps can dictate into any app on the computer while the shortcut is held. Live voice conversation is not offered everywhere, not on every account, and not on confidential machines, and there is no ambient or background listening: the agent cannot turn on a microphone itself.",
+          "Speaking a message with the composer microphone creates a text message. The app transcribes voice notes sent in the app or over linked channels like any other message. Desktop apps can dictate into any app on the computer while the shortcut is held. Live voice conversation is not offered everywhere, on every account, or on confidential machines. There is no ambient or background listening. The agent cannot turn on a microphone itself.",
       },
       {
         icon: ImagePlus,
         title: "Images",
         detail:
-          "Images can be generated and edited, at most four separate images per chat request, with images inside decks and artifacts counted separately. A person can be put into a picture from their stored profile photo or one they share; for any other real person, a photo must be provided, and the result is a new image rather than an exact likeness. The agent can read images the user supplies but cannot reverse-search one or identify people in photos. Finding a product from a photo means describing it, searching, and verifying matches against the original.",
+          "The agent can generate and edit images. One chat request can include at most four separate images. Images inside decks and artifacts count separately. It can put a person into a picture from their stored profile photo or a photo they share. For any other real person, the user must provide a photo. The result is a new image, not an exact likeness. The agent can read images the user supplies. It cannot reverse-search an image or identify people in photos. To find a product from a photo, the agent describes it, searches, and verifies matches against the original.",
       },
       {
         icon: Video,
         title: "Video and audio",
         detail:
-          "Short video clips with synthesized sound can be generated, at most six clips per user message, stitched together for longer requests, with the cap stated plainly beyond that. Spoken audio, text-to-speech, and podcast-style episodes with multiple voices run through their own skills, and episodes can play in chat or publish to a personal podcast feed, where publishing makes them public to anyone with the link and can be taken down again. Voice notes up to about 8 MB take the automatic transcription path; longer recordings need splitting. Exact speaker labelling is not guaranteed.",
+          "The agent can generate short video clips with synthesized sound. One user message can request at most six clips. It stitches clips together for longer requests. Beyond six clips, it states the cap plainly. Spoken audio, text-to-speech, and podcast-style episodes with multiple voices run through separate skills. Episodes can play in chat or publish to a personal podcast feed. Publishing makes an episode public to anyone with the link. The user can take it down again. Voice notes up to about 8 MB take the automatic transcription path. Longer recordings need splitting. Exact speaker labelling is not guaranteed.",
       },
       {
         icon: EyeOff,
         title: "What media cannot do",
         detail:
-          "The agent cannot watch video playback or listen to audio playback, with one narrow exception: the cloud browser can listen to a web page for up to ten minutes and return a transcript of what was said. The workarounds are extracting frames as images and transcribing audio to text, and they are named as workarounds rather than equivalences. A song cannot be identified from audio and recorded music cannot be retrieved or attached; ordinary web research about a song works like any other query. Generated media keeps whatever citations it arrived with, copied exactly, and provenance is never invented.",
+          "The agent cannot watch video playback or listen to audio playback. One exception applies. The cloud browser can listen to a web page for up to ten minutes and return a transcript. The workarounds are extracting frames as images and transcribing audio to text. The agent names them as workarounds, not equivalents. It cannot identify a song from audio. It cannot retrieve or attach recorded music. Ordinary web research about a song works like any other query. Generated media keeps any citations it arrived with, copied exactly. The agent never invents provenance.",
       },
     ],
   },
@@ -281,33 +281,33 @@ const faqs: { question: string; answer: string }[] = [
   {
     question: "Can you do X with my account on service Y?",
     answer:
-      "Only if the connector's documentation lists a command for it; an undocumented command is not available through that connector. Reading the doc answers the question connected or not, and a feature that has not arrived for this account yet is said plainly, without promising a date.",
+      "Only if the connector's documentation lists a command for it. An undocumented command is not available through that connector. Reading the documentation answers the question, connected or not. The agent states plainly when a feature has not arrived for this account, without promising a date.",
   },
   {
     question: "Are you still connected to my mail?",
     answer:
-      "From a live status check this turn, never from memory of earlier conversations. An auth error triggers an immediate re-check, and a permanent reauthorization failure is reported plainly with the reconnect path.",
+      "A live status check this turn shows the connection state. The agent never relies on memory of earlier conversations. An auth error triggers an immediate re-check. A permanent reauthorization failure is reported plainly, with the reconnect path.",
   },
   {
     question:
       "Why is there no settings page for the service I want to connect?",
     answer:
-      "Because there is no built-in connector for that service, and no settings pane or auth ritual to invent. The real path is a custom connector with a hosted connect link (API key or provider OAuth), kept for later tasks; providers needing password logins, cookies, signing, or several secrets are declined by name, and public browsing may still help meanwhile.",
+      "There is no built-in connector for that service. There is no settings pane or auth step to invent. The real path is a custom connector with a hosted connect link, using an API key or provider OAuth. You can keep it for later tasks. Providers that need password logins, cookies, signing, or several secrets are declined by name. Public browsing may still help meanwhile.",
   },
   {
     question: "Is the browser signed in where I am signed in?",
     answer:
-      "Only in the matching browser: the cloud browser has its own sign-ins, the user's own Chrome uses its signed-in profile via the extension, and a connector login signs in neither — which is why the same site can be logged in on one browser and logged out on the other.",
+      "Only in the matching browser. The cloud browser has its own sign-ins. The user's own Chrome uses its signed-in profile through the extension. A connector login signs in neither browser. The same site can be logged in on one browser and logged out on the other.",
   },
   {
     question: "Can another agent see my spaces and records?",
     answer:
-      "Only a specific space shared under a connection's rules and approval flow — other spaces stay private, and granting a connection does not grant the workspace behind it. The publisher of a shared space is shown only while the share and profile permissions allow it.",
+      "Only a specific space shared under a connection's rules and approval flow. Other spaces stay private. Granting a connection does not grant the workspace behind it. The publisher of a shared space is shown only while the share and profile permissions allow it.",
   },
   {
     question: "Can you watch this video, or listen to this recording?",
     answer:
-      "Not by watching or listening, except for the narrow cloud-browser case: listening to a web page for up to ten minutes and returning a transcript. Frames-as-images and audio transcription are the workarounds, named as such; voice notes transcribe automatically within the size limit, and longer recordings need splitting first.",
+      "Not by watching or listening, except in one cloud-browser case. The cloud browser can listen to a web page for up to ten minutes and return a transcript. Frames as images and audio transcription are the workarounds, named as such. Voice notes transcribe automatically within the size limit. Longer recordings need splitting first.",
   },
 ];
 
@@ -324,7 +324,7 @@ const relatedLinks = [
   },
   { label: "automation", href: "https://yuzu-muse.github.io/muse-automation/" },
   {
-    label: "trust and safety — approvals and the Secure Vault",
+    label: "trust and safety",
     href: "https://yuzu-muse.github.io/muse-trust/",
   },
 ];
@@ -615,7 +615,7 @@ export function App() {
         <section id="faq" className="flex scroll-mt-24 flex-col gap-6">
           <SectionHeading
             title="FAQ"
-            description="Straight answers about connectors, browsers, devices, and media — and where each path stops."
+            description="Answers about connectors, browsers, devices, and media, and where each path stops."
           />
           <Accordion className="border bg-card px-4 sm:px-5">
             {faqs.map((faq, index) => (
