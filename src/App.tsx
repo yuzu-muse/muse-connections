@@ -315,14 +315,18 @@ const heroIcon: LucideIcon = Link2;
 
 const relatedLinks = [
   {
-    label: "trust and safety — approvals and the Secure Vault",
-    href: "https://yuzu-muse.github.io/muse-trust/",
+    label: "spaces and widgets",
+    href: "https://yuzu-muse.github.io/muse-sdk/",
   },
   {
     label: "memory and goals",
     href: "https://yuzu-muse.github.io/muse-memory/",
   },
   { label: "automation", href: "https://yuzu-muse.github.io/muse-automation/" },
+  {
+    label: "trust and safety — approvals and the Secure Vault",
+    href: "https://yuzu-muse.github.io/muse-trust/",
+  },
 ];
 // DATA:END
 
