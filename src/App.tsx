@@ -38,7 +38,7 @@ import { Separator } from "@/components/ui/separator";
 import { cn } from "@/lib/utils";
 
 // DATA:START
-const pageUrl = "https://yuzu-muse.github.io/system/muse-connections/";
+const pageUrl = "https://yuzu-muse.github.io/system/connections/";
 const repoUrl = "https://github.com/yuzu-muse/muse-connections";
 const homepageUrl = "https://yuzu-muse.github.io/";
 const footerLine =
@@ -316,16 +316,16 @@ const heroIcon: LucideIcon = Link2;
 const relatedLinks = [
   {
     label: "spaces and widgets",
-    href: "https://yuzu-muse.github.io/system/muse-sdk/",
+    href: "https://yuzu-muse.github.io/system/sdk/",
   },
   {
     label: "memory and goals",
-    href: "https://yuzu-muse.github.io/system/muse-memory/",
+    href: "https://yuzu-muse.github.io/system/memory/",
   },
-  { label: "automation", href: "https://yuzu-muse.github.io/system/muse-automation/" },
+  { label: "automation", href: "https://yuzu-muse.github.io/system/automation/" },
   {
     label: "trust and safety",
-    href: "https://yuzu-muse.github.io/system/muse-trust/",
+    href: "https://yuzu-muse.github.io/system/trust/",
   },
 ];
 // DATA:END
